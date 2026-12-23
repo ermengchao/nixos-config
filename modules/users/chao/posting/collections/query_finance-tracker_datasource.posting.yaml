@@ -1,0 +1,21 @@
+name: query datasource
+method: POST
+url: https://api.notion.com/v1/data_sources/${NOTION_FINANCE_TRACKER_DATA_SOURCE}/query
+body:
+  content: |-
+    {
+      "filter": {
+        "property": "rawAmount",
+        "number": {
+          "equals": -0.2
+        }
+      }
+    }
+  content_type: application/json
+headers:
+- name: Authorization
+  value: Bearer ${NOTION_FINANCE_TRACKER_ACCESS_TOKEN}
+- name: Notion-Version
+  value: '2026-03-11'
+- name: Content-Type
+  value: application/json

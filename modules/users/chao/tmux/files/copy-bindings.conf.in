@@ -1,0 +1,10 @@
+# Keep copy bindings after plugins so tmux-yank cannot override them.
+bind -T copy-mode-vi y if-shell -F '#{||:#{m/r:^tmux,#{client_termname}},#{m/r:^screen,#{client_termname}}}' \
+       'send-keys -X copy-pipe-and-cancel "@configHome@/tmux/scripts/osc52-passthrough-copy #{client_tty}"' \
+       'send-keys -X copy-selection-and-cancel'
+bind -T copy-mode-vi MouseDragEnd1Pane if-shell -F '#{||:#{m/r:^tmux,#{client_termname}},#{m/r:^screen,#{client_termname}}}' \
+       'send-keys -X copy-pipe-and-cancel "@configHome@/tmux/scripts/osc52-passthrough-copy #{client_tty}"' \
+       'send-keys -X copy-selection-and-cancel'
+bind -T copy-mode MouseDragEnd1Pane if-shell -F '#{||:#{m/r:^tmux,#{client_termname}},#{m/r:^screen,#{client_termname}}}' \
+       'send-keys -X copy-pipe-and-cancel "@configHome@/tmux/scripts/osc52-passthrough-copy #{client_tty}"' \
+       'send-keys -X copy-selection-and-cancel'

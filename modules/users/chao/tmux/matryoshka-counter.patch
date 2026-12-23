@@ -1,0 +1,55 @@
+diff --git a/matryoshka.tmux b/matryoshka.tmux
+index b38e837..ce27164 100755
+--- a/matryoshka.tmux
++++ b/matryoshka.tmux
+@@ -23,6 +23,7 @@ if [ -z "$status_style_option" ]; then status_style_option='status-style'; fi
+ # <<< Configuration options and default values
+ 
+ MATRYOSHKA_COUNTER_ENV_NAME='MATRYOSHKA_COUNTER'
++MATRYOSHKA_COUNTER_OPTION_NAME='@matryoshka_counter'
+ MATRYOSHKA_INACTIVE_TABLE_NAME='matryoshka-inactive'
+ 
+ # Down: disable the outer-most active tmux
+@@ -36,22 +37,23 @@ else
+ fi
+ tmux bind -n "$down_keybind" \
+ "set-environment \"$MATRYOSHKA_COUNTER_ENV_NAME\" 1 ; "\
++"set-option -gq \"$MATRYOSHKA_COUNTER_OPTION_NAME\" 1 ; "\
+ "set key-table \"$MATRYOSHKA_INACTIVE_TABLE_NAME\" ; "\
+ 'set prefix None ; '\
+ 'set prefix2 None ; '\
+-"$status_style_update"
++"$status_style_update ; refresh-client -S"
+ tmux bind -T "$MATRYOSHKA_INACTIVE_TABLE_NAME" "$down_keybind" \
+-"run-shell 'tmux set-environment \"$MATRYOSHKA_COUNTER_ENV_NAME\" \$(( \$(tmux show-environment \"$MATRYOSHKA_COUNTER_ENV_NAME\" | cut -d = -f 2) + 1 ))' ; "\
+-"send-keys \"$down_keybind\""
++"run-shell 'counter=\$(( \$(tmux show-environment \"$MATRYOSHKA_COUNTER_ENV_NAME\" | cut -d = -f 2) + 1 )); tmux set-environment \"$MATRYOSHKA_COUNTER_ENV_NAME\" \"\$counter\"; tmux set-option -gq \"$MATRYOSHKA_COUNTER_OPTION_NAME\" \"\$counter\"' ; "\
++"send-keys \"$down_keybind\" ; refresh-client -S"
+ 
+ # Up: enable the inner-most inactive tmux
+ tmux bind -n "$up_keybind" \
+ 'display-message "Error: no inactive tmux to enable"'
+ tmux bind -T "$MATRYOSHKA_INACTIVE_TABLE_NAME" "$up_keybind" \
+-"run-shell 'tmux set-environment \"$MATRYOSHKA_COUNTER_ENV_NAME\" \$(( \$(tmux show-environment \"$MATRYOSHKA_COUNTER_ENV_NAME\" | cut -d = -f 2) - 1 ))' ; "\
++"run-shell 'counter=\$(( \$(tmux show-environment \"$MATRYOSHKA_COUNTER_ENV_NAME\" | cut -d = -f 2) - 1 )); tmux set-environment \"$MATRYOSHKA_COUNTER_ENV_NAME\" \"\$counter\"; tmux set-option -gq \"$MATRYOSHKA_COUNTER_OPTION_NAME\" \"\$counter\"' ; "\
+ "if-shell '[ \"\$(tmux show-environment \"$MATRYOSHKA_COUNTER_ENV_NAME\" | cut -d = -f 2)\" -eq 0 ]' "\
+-"'set-environment -u \"$MATRYOSHKA_COUNTER_ENV_NAME\" ; set -u prefix ; set -u prefix2 ; set -u key-table ; set -u \"$status_style_option\"' "\
+-"'send-keys \"$up_keybind\"'"
++"'set-environment -u \"$MATRYOSHKA_COUNTER_ENV_NAME\" ; set-option -gq \"$MATRYOSHKA_COUNTER_OPTION_NAME\" 0 ; set -u prefix ; set -u prefix2 ; set -u key-table ; set -u \"$status_style_option\" ; refresh-client -S' "\
++"'send-keys \"$up_keybind\" ; refresh-client -S'"
+ 
+ # Up recursive: enable all tmux instances recursively
+ # Useful to go back to top-level tmux or reset broken counters
+@@ -60,10 +62,11 @@ tmux bind -n "$up_recursive_keybind" \
+ tmux bind -T "$MATRYOSHKA_INACTIVE_TABLE_NAME" "$up_recursive_keybind" \
+ "send-keys \"$up_recursive_keybind\" ; "\
+ "set-environment -u \"$MATRYOSHKA_COUNTER_ENV_NAME\" ; "\
++"set-option -gq \"$MATRYOSHKA_COUNTER_OPTION_NAME\" 0 ; "\
+ 'set -u key-table ; '\
+ 'set -u prefix ; '\
+ 'set -u prefix2 ; '\
+-"set -u \"$status_style_option\""
++"set -u \"$status_style_option\" ; refresh-client -S"
+ 
+ # Note: `$(tmux show-environment MATRYOSHKA_COUNTER | cut -d = -f 2)` is the simplest way to retrieve the
+ # value of MATRYOSHKA_COUNTER, for some reason

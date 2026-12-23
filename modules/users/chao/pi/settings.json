@@ -1,0 +1,41 @@
+{
+  "$schema": "https://pi.dev/schemas/settings.schema.json",
+  "defaultThinkingLevel": "high",
+  "cacheWarming": "idle",
+  "showCacheMissNotices": true,
+  "retry.maxRetries": 5,
+
+  "lightTheme": "catppuccin-latte",
+  "darkTheme": "catppuccin-mocha",
+  "doubleEscapeAction": "none",
+  "editorPaddingX": 1,
+  "markdown.codeBlockIndent": "  ",
+  "markdown.mermaid": "streaming",
+  "terminal.showTerminalProgress": true,
+
+  "npmCommand": [
+    "bun"
+  ],
+
+  "defaultTools": [
+    "+grep",
+    "+find",
+    "+ls",
+    "+codemode"
+  ],
+
+  "packages": [
+    "npm:pi-ask-user",
+    "npm:pi-btw",
+    "npm:catppuccin-pi-theme",
+    "npm:pi-rtk-optimizer",
+    "npm:pi-subagents",
+    "npm:pi-vim-editor",
+    "npm:pi-web-access",
+    "npm:pi-zentui"
+  ],
+
+  "vimEditor": {
+    "indicator": "none"
+  }
+}

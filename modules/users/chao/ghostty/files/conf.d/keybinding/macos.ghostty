@@ -1,0 +1,6 @@
+keybind = "alt+arrow_left=esc:b"
+keybind = "alt+arrow_right=esc:f"
+keybind = "alt+backspace=text:\x17"
+
+keybind = "super+arrow_left=csi:H"
+keybind = "super+arrow_right=csi:F"

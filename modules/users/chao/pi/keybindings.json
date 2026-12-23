@@ -1,0 +1,22 @@
+{
+  "$schema": "https://pi.dev/schemas/keybindings.schema.json",
+  "app.clipboard.pasteImage": "super+v",
+  "app.editor.external": "alt+e",
+  "app.message.copy": "super+c",
+  "app.message.followUp": "alt+enter",
+  "app.message.dequeue": "escape",
+  "app.model.select": "alt+m",
+  "app.model.cycleForward": [],
+  "app.model.cycleBackward": [],
+  "app.models.enableAll": [],
+  "app.models.clearAll": [],
+  "app.models.toggleProvider": [],
+  "app.models.reorderUp": [],
+  "app.models.reorderDown": [],
+  "app.session.resume": "alt+r",
+  "app.session.tree": "alt+t",
+  "app.tools.expand": "alt+o",
+  "tui.altScreen.halfPageUp": "ctrl+k",
+  "tui.altScreen.halfPageDown": "ctrl+j",
+  "tui.altScreen.search": "super+shift+f"
+}

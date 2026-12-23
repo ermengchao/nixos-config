@@ -1,0 +1,5 @@
+{ ... }:
+
+{
+  hardware.parallels.enable = true;
+}

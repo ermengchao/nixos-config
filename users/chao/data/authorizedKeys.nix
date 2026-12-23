@@ -1,0 +1,5 @@
+[
+  "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMaoa2vDj+PR7QCO2iWMOs6uTODFqsYzzcC0h4Mqpx6T"
+  "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBnNNQG4ycZuqMUtDsR3SGROmQlwituVgrJWkdYbAR/7 Shortcuts on iPhone"
+  "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMty0FYELWTxPkwyh/lFqozi46DwTNy4EZjXkNpQe6Zi Shortcuts on iPad mini"
+]
